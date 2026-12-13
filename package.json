@@ -1,0 +1,44 @@
+{
+  "name": "downloader-youtube-mp3",
+  "version": "1.0.2",
+  "description": "Downloader de áudio do YouTube em MP3 com interface web local",
+  "main": "electron-main.js",
+  "scripts": {
+    "start": "electron .",
+    "web": "node server.js",
+    "build:exe": "electron-builder --win portable"
+  },
+  "build": {
+    "appId": "com.accio.mp3catcher",
+    "productName": "MP3 Catcher",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "electron-main.js",
+      "preload.js",
+      "server.js",
+      "public/**/*",
+      "package.json",
+      "node_modules/**/*"
+    ],
+    "asarUnpack": [
+      "node_modules/ffmpeg-static/**/*",
+      "node_modules/yt-dlp-exec/**/*"
+    ],
+    "win": {
+      "target": [
+        "portable"
+      ]
+    }
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "ffmpeg-static": "^5.2.0",
+    "yt-dlp-exec": "^1.0.2"
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  }
+}

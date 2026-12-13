@@ -1,0 +1,9 @@
+services:
+  mp3-catcher:
+    build: .
+    container_name: mp3-catcher
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./downloads:/app/downloads
+    restart: unless-stopped
